@@ -5,6 +5,12 @@ const userName = document.getElementById('user-name')
 const messageForm = document.getElementById('form-message')
 const messageInput = document.getElementById('input-message')
 
+const campersToggle = document.querySelector('.campers-toggle')
+campersToggle.addEventListener('click', () => {
+  const open = campersToggle.getAttribute('aria-expanded') === 'true'
+  campersToggle.setAttribute('aria-expanded', String(!open))
+})
+
 const params = new URLSearchParams(window.location.search)
 const room = params.get("room")
 const name = params.get("name")
@@ -20,15 +26,12 @@ messageForm.addEventListener('submit' , (e)=>{
 })
 socket.on("room-users" , (users)=>{
   const list = document.getElementById('user-list')
-  list.innerHTML="";
-  users.forEach((user) => {
-    list.innerHTML+= `
-   <li>
-              <p>🟢${user.name}</p>
-            </li>
-  `
-  });
-  
+  campersToggle.textContent = `Campers (${users.length})`
+  list.replaceChildren(...users.map(user => {
+    const item = document.createElement('li')
+    item.textContent = '🟢 ' + user.name
+    return item
+  }))
 })
 
 
@@ -49,6 +52,8 @@ function sendMessage() {
     dateTime: new Date()
   }
   socket.emit('message' , data)
+  clearTimeout(typingTimeout)
+  socket.emit("stop-feedback", {name: data.name})
   addMessage(true , data)
   messageInput.value = "";
 }
@@ -79,16 +84,16 @@ socket.on('previous-messages' , (messages)=>{
 
 
 function addMessage(isOwnMessage , data) {
-  const element = `
-    <li class="${isOwnMessage ? "message-right" : "message-left"}">
-        <p class="message">
-          ${data.message}
-          <span>${data.name} 🍂 ${moment(data.dateTime).fromNow()} 
-          </span>
-        </p>
-      </li>
-  `
-  messageContainer.innerHTML += element
+  const item = document.createElement('li')
+  item.className = isOwnMessage ? 'message-right' : 'message-left'
+  const bubble = document.createElement('p')
+  bubble.className = 'message'
+  bubble.textContent = data.message
+  const meta = document.createElement('span')
+  meta.textContent = `${data.name} 🍂 ${moment(data.dateTime).fromNow()}`
+  bubble.append(meta)
+  item.append(bubble)
+  messageContainer.insertBefore(item, messageContainer.lastElementChild)
   scrollToBottom()
 }
 
@@ -128,8 +133,13 @@ function updateFeedback() {
   }
 }
 const copyBtn = document.getElementById('copy-btn')
-copyBtn.addEventListener('click' , ()=>{
-  navigator.clipboard.writeText(room)
+copyBtn.addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(room)
+  } catch {
+    window.prompt('Copy this room ID', room)
+    return
+  }
   copyBtn.innerText = "Copied!"
   setTimeout(()=>{
     copyBtn.innerText='📋 Copy'

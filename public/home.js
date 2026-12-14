@@ -7,12 +7,12 @@ function genereateID() {
   .toUpperCase()
 }  
 socket.on('room-created' , (data)=>{
-  window.location.href = `index.html?room=${data.room}&name=${data.name}`
+  window.location.href = `index.html?room=${data.room}&name=${encodeURIComponent(data.name)}`
 
 })
 socket.on('room-joined', (data)=>{
 
-  window.location.href=`index.html?room=${data.room}&name=${data.name}`
+  window.location.href=`index.html?room=${data.room}&name=${encodeURIComponent(data.name)}`
 })
 socket.on("dublicateName" , (data)=>{
   alert("username already exist in room")
@@ -32,7 +32,7 @@ createRoomBtn.addEventListener('click' ,()=> {
 })
 joinRoomBtn.addEventListener('click' , ()=>{
   const Jusername = document.getElementById('join-username').value
-  const roomId = document.getElementById('room-ID').value
+  const roomId = document.getElementById('room-ID').value.trim().toUpperCase()
  socket.emit("join-room" ,{
  room:roomId,
  name:Jusername

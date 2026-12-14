@@ -477,3 +477,116 @@ background-position:center;
 ::-webkit-scrollbar-thumb:hover {
     background: #f0a64c;
 }
+.campers-toggle{ display:none; }
+.sidebar-title, .chat-header h1{ color:#4b3528; }
+.members-card{ min-height:0; overflow:auto; }
+#user-list, .message, .message-feedback{ overflow-wrap:anywhere; }
+.message{ position:relative; }
+.input-message, .chat{ min-width:0; }
+.input-message:focus-visible, .user-name:focus-visible{ outline:3px solid #edac58; }
+#feedback:not(:empty){
+    display:inline-block;
+    background:#402a20;
+    color:#fff8ef;
+    padding:4px 10px;
+    border-radius:12px;
+}
+
+@media (max-width:900px), (max-height:540px){
+    body, .app{ height:100dvh; }
+    .app{ flex-direction:column; padding:0; gap:0; }
+    .sidebar{
+        width:100%;
+        flex:none;
+        border:0;
+        border-radius:0;
+        padding:6px 12px;
+        display:grid;
+        grid-template-columns:1fr auto;
+        gap:0;
+        color:#4b3528;
+    }
+    .sidebar-title, .online-card, .room-card::before,
+    .members-card::before, .members-card h3, .chat-header p{ display:none; }
+    .room-card{
+        display:flex;
+        align-items:center;
+        gap:8px;
+        background:none;
+        border:0;
+    }
+    #myRoom{
+        margin:0;
+        color:#793917;
+        font: bold 1.05rem monospace;
+        letter-spacing:1px;
+        user-select:all;
+    }
+    #copy-btn, .campers-toggle{
+        display:block;
+        width:auto;
+        margin:0;
+        padding:0 10px;
+        min-height:44px;
+        border:0;
+        border-radius:12px;
+        background:#f1dbbb;
+        color:#502e1e;
+        font:17px "Patrick Hand", sans-serif;
+        cursor:pointer;
+    }
+    #copy-btn{ white-space:nowrap; }
+    .campers-toggle::after{ content:" ▾"; }
+    .campers-toggle[aria-expanded=true]::after{ content:" ▴"; }
+    .campers-toggle[aria-expanded=false] + .members-card{ display:none; }
+    .members-card{
+        grid-column:1 / -1;
+        margin-top:6px;
+        max-height:25dvh;
+        border-radius:10px;
+    }
+    #user-list li{ padding:6px 10px; transform:none; }
+    .chat{ min-height:0; border:0; border-radius:0; }
+    .chat-header{
+        padding:6px 12px;
+        background:#f4e2c9;
+        flex:none;
+    }
+    .chat-header h1{ font-size:clamp(1.1rem, 5vw, 1.5rem); }
+    .user-name{
+        width:46%;
+        height:44px;
+        opacity:1;
+        background:#fff9ef;
+        color:#523524;
+        padding:0 12px;
+        border-radius:12px;
+    }
+    .message-container{ padding:20px 12px 0; overscroll-behavior:contain; }
+    .message-left, .message-right{ margin-bottom:16px; }
+    .message{
+        max-width:86%;
+        padding:10px 14px;
+        border-radius:16px;
+        font-size:18px;
+        line-height:1.35;
+    }
+    .message::before{ width:40px; height:11px; top:-6px; left:20px; }
+    .message-right .message{ background:#a64c22; }
+    .message span{ margin-top:6px; opacity:.9; font-size:12px; }
+    .form-message{
+        flex:none;
+        padding:10px 10px calc(10px + env(safe-area-inset-bottom));
+        background:#402a20aa;
+        gap:8px;
+    }
+    .input-message, .form-message button{ padding:0 14px; min-height:46px; }
+    .form-message button{ background:#a64c22; border:1px solid #f6c688; }
+}
+@media (max-width:390px){
+    .room-card .label{ display:none; }
+}
+@media (max-height:450px){
+    .chat-header{ padding-block:0; }
+    .form-message{ padding-block:5px; }
+}
