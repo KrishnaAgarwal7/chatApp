@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
     <title>CampFire</title>
 
     <link rel="stylesheet" href="style.css">
@@ -35,7 +35,9 @@
 
         </div>
 
-        <div class="members-card">
+        <button class="campers-toggle" aria-expanded="false" aria-controls="campers">Campers</button>
+
+        <div class="members-card" id="campers">
 
             <h3>
                 👥 Campers
@@ -67,6 +69,7 @@
                 type="text"
                 class="user-name"
                 id="user-name"
+                aria-label="Your nickname"
                 placeholder="Enter your nickname..."
             >
 
@@ -91,6 +94,7 @@
             <input
                 type="text"
                 id="input-message"
+                aria-label="Message" enterkeyhint="send"
                 class="input-message"
                 autocomplete="off"
                 placeholder="Share your thoughts..."
@@ -106,7 +110,7 @@
 
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.30.1/moment.min.js"></script>
+<script src="/moment.min.js"></script>
 <script src="/socket.io/socket.io.js"></script>
 <script src="./main.js"></script>
 

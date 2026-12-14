@@ -105,6 +105,7 @@ if(usernameExist) {
 } else{return false}
 }
 
+app.get("/moment.min.js", (req, res) => res.sendFile(require.resolve("moment/min/moment.min.js")));
 app.use(express.static(path.join(__dirname, "public")));
 async function startServer() {
   await connectDB();
